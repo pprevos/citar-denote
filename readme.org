@@ -10,9 +10,12 @@ The =init.el= file in the =test= folder provides a minimum configuration for tes
 
 * Change Log
 ** Version 2.5.4
-- Various bug fixes
-- Typographical improvements
-- Faster version for ~citar-denote--extract-local-bibliographies~
+- Added ERT test suite (=test/citar-denote-test.el=)
+- Remove external dependency on ~dash~
+- Full compatability with Denote 4.1 and Emacs 31
+- Fixed free variabel bug in ~citar-denote-nobib~
+- Optimised local bibliography search and trimmed reference delimiters
+- Typographical improvements in manual and docstrings
   
 ** Version 2.5.3
 - ~citar-denote-nobib~ now also searches local bibliographies to find dead citations
