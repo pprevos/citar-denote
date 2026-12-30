@@ -138,7 +138,7 @@ For `author-year' and `author-year-title' you can configure:
            (const :tag "Citekey" nil)))
 
 (defcustom citar-denote-title-format-authors 1
-  "Maximum number of authors befor et al. in `citar-denote--format-author-editor'."
+  "Maximum number of authors before et al. in `citar-denote--format-author-editor'."
   :group 'citar-denote
   :type  'integer)
 
@@ -516,7 +516,7 @@ There are four special citation macros:
                              (denote-sequence-file-prompt
                               "New child of SEQUENCE"))))
                 (denote-sequence-get-new 'child parent))
-            (user-error "Please modify `citar-denote-signature' of install Denote-Sequence")))
+            (user-error "Please modify `citar-denote-signature' or install Denote-Sequence")))
          ((eq citar-denote-signature 'ask)
           (denote-signature-prompt nil "Signature: "))
          ((eq citar-denote-signature 'citekey)
@@ -631,7 +631,7 @@ Add `citar-denote-bibkey' keyword when no existing reference exists."
         (save-buffer))
     (if (not denote-p)
         (message "Buffer is not a Denote file")
-      (message "All bibliogary entries have been cited or referenced"))))
+      (message "All bibliography entries have been cited or referenced"))))
 
 ;;;###autoload
 (defun citar-denote-remove-reference ()
@@ -732,7 +732,7 @@ When more than one bibliographic item is referenced, select item first."
 (defun citar-denote-nobib ()
   "List citation keys referenced or cited in Denote, but not in the bibliography.
 
-Searches for dead citation keys in the global bibliograhy and local
+Searches for dead citation keys in the global bibliography and local
 bibliographies for Org files with the `citar-denote-keyword'."
   (interactive)
   (let* ((local-bibs (citar-denote--extract-local-bibliographies))
