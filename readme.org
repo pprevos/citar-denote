@@ -9,19 +9,23 @@ For more information read the [[file:citar-denote.org][Citar-Denote Manual]] in 
 The =init.el= file in the =test= folder provides a minimum configuration for testing the package.
 
 * Change Log
+** Version 2.5.4
+- Various bug fixes
+- Typographical improvements
+- Faster version for ~citar-denote--extract-local-bibliographies~
+  
 ** Version 2.5.3
-- ~citar-denote-keyword~ no also searches local bibliographies to find dead citations
-
+- ~citar-denote-nobib~ now also searches local bibliographies to find dead citations
 ** Version 2.5.2
 - Minor bug fixes
-- Compatability with Denote 4.1
+- Compatibility with Denote 4.1
   
 ** Version 2.5.1
 - Replaced obsolete Denote function in ~citar-denote-find-citation~
 
 ** Version 2.5
 - Updated manual in relation to Denote 4.0
-- Silo function now refer to the Denote-Silo package
+- Silo functions now refer to the Denote-Silo package
 - Ability to integrate with Denote-Sequence
 - Bug fixes
 
@@ -93,7 +97,7 @@ The =init.el= file in the =test= folder provides a minimum configuration for tes
 - Updated all functions for full compatibility with Denote 2.2
 - Added =minimum-config.el= to provide minimal configuration example.
 - Added ~citar-denote-signature~ variable to add signatures for new bibliographic notes. When entering an empty string as signature, the citation key is used as signature.
-- The ~citar-denote-template~ variable defines whether a not template is used.
+- The ~citar-denote-template~ variable defines whether a note template is used.
 - Added ~citar-denote-nocite~ function to open Citar completion menu with all bibliographic entries neither cited nor referenced in any Denote file. This negates the need for ~citar-denote-reference-nocite~ because notes can be created from within the Citar menu.
 - Existing reference removed from Citar completion menu when adding a new reference to a note.
 - Fixed a bug in ~citar-denote-add-citekey~ and ~citar-denote-remove-citekey~ when using multiple file types.

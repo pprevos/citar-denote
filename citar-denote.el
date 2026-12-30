@@ -5,7 +5,7 @@
 ;; Author: Peter Prevos <peter@prevos.net>
 ;; Maintainer: Peter Prevos <peter@prevos.net>
 ;; Homepage: https://github.com/pprevos/citar-denote
-;; Version: 2.5.3
+;; Version: 2.5.4
 ;; Package-Requires: ((emacs "29.1") (citar "1.4") (denote "4.1"))
 
 ;; This file is NOT part of GNU Emacs.
