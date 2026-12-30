@@ -8,7 +8,7 @@
 #+texinfo_header: @set MAINTAINEREMAIL @email{peter@prevos.net}
 #+texinfo_header: @set MAINTAINERCONTACT @uref{mailto:peter@prevos.net,contact the maintainer}
 
-Taking notes about the articles and books is essential to intellectual life. Many note-taking systems can connect to a bibliographic database (such as a plain text BibTeX file or external software such as Zotero).
+Taking notes about the articles and books is essential to intellectual life. The reader might just scribble in the margins of the book or keep a dedicated notebook. Many electronic note-taking systems can connect to a bibliographic database (such as a plain text BibTeX file or external software such as Zotero).
 
 These databases are helpful when you need to add citations to your writing. Electronic bibliographies also help you create and find notes related to your literature collection and provide access to related materials, such as online sources and files stored on your computer.
 
@@ -56,7 +56,7 @@ You can create bibliographic notes for each file type that Denote supports: Org 
 
 Citar-Denote uses the default type set by the ~denote-file-type~ variable, which you can override with ~citar-denote-file-type~ to use a different type for bibliographic notes.
 
-Please note that citations only works in Org mode. Citation mechanisms exist for Markdown, but these are not standardised.
+Please note that citations only work in Org mode. Citation mechanisms exist for Markdown, but these are not standardised and not supported in =citar-denote=.
 
 ** Title of a bibliographic note
 The default title for a new note is the title of the bibliographic entry. You can modify this behaviour with the ~citar-denote-title-format~ variable. Four options are available:
@@ -102,7 +102,7 @@ When the content of this variable is a string, Denote saves the note in a subdir
 ** Signature
 When the ~citar-denote-signature~ variable is ='ask=, Denote will ask for a signature when creating a new bibliographic note.
 
-When this variable is set at ='citekey=, the citation key forms the basis of the signature. Please note that Denote changes or removes punctuation in the citation key to enforce compliance with its file naming convention. For example, when the citation key is =einstein_1905=, the signature becomes =einstein=2005=.
+When this variable is set at ='citekey=, the citation key forms the basis of the signature. Please note that Denote changes or removes punctuation in the citation key to enforce compliance with its file naming convention. For example, when the citation key is =einstein_1905=, the signature becomes =einstein=1905=.
 
 For users of the Denote-Sequence package, literature notes can also be created as the child of an existing sequence by setting this variable to ='sequence=.  Refer to the Denote-Sequence manual for further information about using signatures as sequences, [[info:denote-sequence]].
 
@@ -130,7 +130,7 @@ Templates can also contain citation macros to expand fields from the bibliograph
   - %^{=type=}: Publication type (book, article etc.)
 #+end_src
 
-Citar-Denote also provides three special macros:
+Citar-Denote also provides special macros:
 
 - =%^{author-or-editor}=: Format author(s) or editor(s) as specified in the title generation section above.
 - =%^{doi-url}=: Expands to URL or the DOI. When both are available use the DOI.
@@ -154,7 +154,7 @@ A convenience command is available to select a silo before creating a new biblio
 Using ~citar-denote-create-silo-note~ activates the extended silo commands in Denote-Silo. This enhancement lets you select a silo defined in ~denote-silo-directories~.
 
 ** Literature meta notes
-If you have a set of notes from the same book and use Org mode, you can create a meta note to combine the relevant notes. This note can have automated links to all related references with dynamic blocks or display the content of serval notes (transclusion).
+If you have a set of notes from the same book and use Org mode, you can create a meta note to combine the relevant notes. This note can have automated links to all related references with dynamic blocks or display the content of multiple notes (transclusion).
 
 The most convenient way to create a meta note that combines literature notes from a single publication is to add the citation key in the signature, as explained above. You can then use the signature as the regular expression for the block.
 
@@ -163,7 +163,7 @@ Other options include creating a meta note for an author or a specific subject m
 For more information on meta notes, [[info:denote-org][Denote-Org]]
 
 * Working with existing notes
-Once you have created some bibliographic notes, you might want to access and modify them. You can access the attachments, links and other notes associated with references from within via the Citar menu (~citar-open~). Entries with a note are indicated with an =N= in the third column.
+Once you have created some bibliographic notes, you might want to access and modify them. You can access the attachments, links and other notes associated with references with ~citar-open~. Entries with a note are indicated with an =N= in the third column.
 
 ** Open existing bibliographic notes
 Two entry points are available to find notes related to literature, either as references or as citations.
@@ -214,19 +214,19 @@ The ~citar-denote-nocite~ function opens the Citar menu. It shows all items in y
 
 The ~citar-denote-cite-nocite~ function cites any unused bibliographic items. This function only works when the active buffer is a Denote Org mode note.
 
-Please note that these functions only recognises citations in Org files.
+Please note that these functions only recognise citations in Org files.
 
 * Quality assurance
 ** Check bibliography keyword
 The ~citar-denote-check-keywords~ function reviews all Denote notes and does the following:
 
 - Remove bib keyword when no reference, but ~citar-denote-keyword~ is present.
-- Add bib keyword when refenece is present, but ~citar-denote-keyword~ is missing.
+- Add bib keyword when reference is present, but ~citar-denote-keyword~ is missing.
 
 ** Find unmatched references and citations
 The ~citar-denote-nobib~ function lists all references and citations in your Denote collection that are absent in the global bibliography and local bibliographies in the =*Messages*= buffer.
 
-This function first searches for all local bibliographies in Org files with the `citar-denote-keyword`. A local bibliography is indicated with the ~#+bibliography:"~ keyword.
+This function first searches for all local bibliographies in Org files with the `citar-denote-keyword`. A local bibliography is indicated with the ~#+bibliography:~ keyword.
 
 The output of this function is a list of references and citation keys used in Denote that need to be added or corrected.
 
@@ -235,7 +235,7 @@ The output of this function is a list of references and citation keys used in De
   ;; Citar-Denote minimum configuration
 
   ;; Configure package manager and use-package
-  (package-initialise)
+  (package-initialize)
   (add-to-list 'package-archives
                '("melpa" . "https://melpa.org/packages/") t)
 #+end_src
@@ -286,8 +286,8 @@ The citar-Denote configuration includes all configurable variables with their pa
     ;; Bind all available commands
     :bind (("C-c w d" . citar-denote-dwim)
            ("C-c w e" . citar-denote-open-reference-entry)
-           ("C-c w a" . citar-denote-add-citekey)
-           ("C-c w k" . citar-denote-remove-citekey)
+           ("C-c w a" . citar-denote-add-reference)
+           ("C-c w k" . citar-denote-remove-reference)
            ("C-c w r" . citar-denote-find-reference)
            ("C-c w l" . citar-denote-link-reference)
            ("C-c w f" . citar-denote-find-citation)
@@ -298,7 +298,7 @@ The citar-Denote configuration includes all configurable variables with their pa
 
 You can use the standard configurations for Citar and Denote. Citar-Denote takes over the note-taking functionality in Citar with a minor mode.
 
-You can also install this package directly from GitHub to enjoy the latest version (assuming you use Emacs 29 or above.
+You can also install this package directly from GitHub to enjoy the latest version (assuming you use Emacs 29 or above).
 
 #+begin_src elisp
     (unless (package-installed-p 'citar-denote)
@@ -313,6 +313,8 @@ This code would only have existed with the help of Protesilaos Stavrou, develope
 In addition, Joel Lööw and Noboru Ota made significant contributions, without which this package would not exist.
 
 Troy Figiel, Taha Aziz, Ben Ali, Guillermo Navarro, Colin McLear, Lucas Gruss, Adrian Adermon, Jonathan Sahar, Samuel W. Flint, Yejun Su, Elias Storms, and Rafael Palomar provided valuable suggestions to extend functionality.
+
+Unit test suite and several updates developed with assistance from Gemini CLI.
 
 Feel free to raise an issue here on GitHub if you have any questions or find bugs or suggestions for enhanced functionality.
 

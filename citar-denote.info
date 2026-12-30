@@ -1,4 +1,4 @@
-This is citar-denote.info, produced by makeinfo version 7.2 from
+This is citar-denote.info, produced by makeinfo version 7.3 from
 citar-denote.texi.
 
 INFO-DIR-SECTION Emacs misc features
@@ -13,8 +13,10 @@ Citar-Denote Manual
 *******************
 
 Taking notes about the articles and books is essential to intellectual
-life.  Many note-taking systems can connect to a bibliographic database
-(such as a plain text BibTeX file or external software such as Zotero).
+life.  The reader might just scribble in the margins of the book or keep
+a dedicated notebook.  Many electronic note-taking systems can connect
+to a bibliographic database (such as a plain text BibTeX file or
+external software such as Zotero).
 
    These databases are helpful when you need to add citations to your
 writing.  Electronic bibliographies also help you create and find notes
@@ -37,7 +39,7 @@ documenting literature reviews.
 * Working with existing notes::
 * Relationships between bibliographic notes::
 * Citation management::
-* Quality Assurance::
+* Quality assurance::
 * Installation and example configuration::
 * Acknowledgements::
 * License::
@@ -62,6 +64,11 @@ Working with existing notes
 * Open bibliographic entry::
 * Add references of convert existing notes to bibliographic notes::
 * Remove references from bibliographic notes::
+
+Quality assurance
+
+* Check bibliography keyword::
+* Find unmatched references and citations::
 
 
 File: citar-denote.info,  Node: Principles,  Next: Create bibliographic notes,  Prev: Top,  Up: Top
@@ -94,16 +101,16 @@ a shared topic.
    The package requires a stable link between the collection of notes
 and the bibliography to enable references.  The most common behaviour
 for bibliography packages in Emacs is that the filename for the relevant
-note includes the citation key to link it to the bibliography (e.g.,
+note includes the citation key to link it to the bibliography (e.g.
 ‘marcuse_1969_essay.org’).  However, Denote follows a strict naming
 convention, so this approach to linking notes and literature is not
 feasible.
 
    In Citar-Denote, the citation key is part of the front matter of
-Denote files through the ‘reference’ line.
+Denote files through the ‘reference’ keyword.
 
-   Citar-Denote stores the relationship between citation keys and note
-files in a cache.  The package regenerates this cache after you edit a
+   Citar-Denote stores the relationship between citation keys and notes
+in a cache.  The package regenerates this cache after you edit a
 bibliography file or call any Citar functions.  Each bibliographic note
 is marked with the configurable ‘bib’ file tag (‘citar-denote-keyword’).
 This tag reduces the search space to generate the cache.
@@ -141,8 +148,8 @@ To enable multiple notes for bibliographic items, set the
 
    When the literature has an electronic file registered and the
 ‘citar-denote-open-attachment’ variable is ‘non-nil’, then the first
-registered file will be opened in another window when creating a new
-note.  Customise this variable to change this behaviour.
+registered file opens in another window when creating a new note.
+Customise this variable to change this behaviour.
 
    Various configuration options are available to customise how
 Citar-Denote creates bibliographic notes.
@@ -171,8 +178,9 @@ supports: Org mode, two Markdown flavours and plain text.
 variable, which you can override with ‘citar-denote-file-type’ to use a
 different type for bibliographic notes.
 
-   Please note that citations only works in Org mode.  Citation
-mechanisms exist for Markdown, but these are not standardised.
+   Please note that citations only work in Org mode.  Citation
+mechanisms exist for Markdown, but these are not standardised and not
+supported in ‘citar-denote’.
 
 
 File: citar-denote.info,  Node: Title of a bibliographic note,  Next: Bibliographic keywords,  Prev: Default file type,  Up: Create bibliographic notes
@@ -276,7 +284,7 @@ for a signature when creating a new bibliographic note.
 basis of the signature.  Please note that Denote changes or removes
 punctuation in the citation key to enforce compliance with its file
 naming convention.  For example, when the citation key is
-‘einstein_1905’, the signature becomes ‘einstein=2005’.
+‘einstein_1905’, the signature becomes ‘einstein=1905’.
 
    For users of the Denote-Sequence package, literature notes can also
 be created as the child of an existing sequence by setting this variable
@@ -320,7 +328,7 @@ the publication.  Citar has two special field names not used in BibTeX:
      - %^{=key=}: Citation key
      - %^{=type=}: Publication type (book, article etc.)
 
-   Citar-Denote also provides three special macros:
+   Citar-Denote also provides special macros:
 
    • ‘%^{author-or-editor}’: Format author(s) or editor(s) as specified
      in the title generation section above.
@@ -363,7 +371,7 @@ File: citar-denote.info,  Node: Literature meta notes,  Prev: Working with Denot
 If you have a set of notes from the same book and use Org mode, you can
 create a meta note to combine the relevant notes.  This note can have
 automated links to all related references with dynamic blocks or display
-the content of serval notes (transclusion).
+the content of multiple notes (transclusion).
 
    The most convenient way to create a meta note that combines
 literature notes from a single publication is to add the citation key in
@@ -387,9 +395,8 @@ File: citar-denote.info,  Node: Working with existing notes,  Next: Relationship
 
 Once you have created some bibliographic notes, you might want to access
 and modify them.  You can access the attachments, links and other notes
-associated with references from within via the Citar menu
-(‘citar-open’).  Entries with a note are indicated with an ‘N’ in the
-third column.
+associated with references with ‘citar-open’.  Entries with a note are
+indicated with an ‘N’ in the third column.
 
 * Menu:
 
@@ -517,7 +524,7 @@ one note exists for the selected publication, you first choose which
 note you like to link to.
 
 
-File: citar-denote.info,  Node: Citation management,  Next: Quality Assurance,  Prev: Relationships between bibliographic notes,  Up: Top
+File: citar-denote.info,  Node: Citation management,  Next: Quality assurance,  Prev: Relationships between bibliographic notes,  Up: Top
 
 5 Citation management
 *********************
@@ -538,31 +545,53 @@ minibuffer: "No associated resources".
 bibliographic items.  This function only works when the active buffer is
 a Denote Org mode note.
 
-   Please note that these functions only recognises citations in Org
+   Please note that these functions only recognise citations in Org
 files.
 
 
-File: citar-denote.info,  Node: Quality Assurance,  Next: Installation and example configuration,  Prev: Citation management,  Up: Top
+File: citar-denote.info,  Node: Quality assurance,  Next: Installation and example configuration,  Prev: Citation management,  Up: Top
 
-6 Quality Assurance
+6 Quality assurance
 *******************
+
+* Menu:
+
+* Check bibliography keyword::
+* Find unmatched references and citations::
+
+
+File: citar-denote.info,  Node: Check bibliography keyword,  Next: Find unmatched references and citations,  Up: Quality assurance
+
+6.1 Check bibliography keyword
+==============================
 
 The ‘citar-denote-check-keywords’ function reviews all Denote notes and
 does the following:
 
    • Remove bib keyword when no reference, but ‘citar-denote-keyword’ is
      present.
-   • Add bib keyword when refenece is present, but
+   • Add bib keyword when reference is present, but
      ‘citar-denote-keyword’ is missing.
 
-   The ‘citar-denote-nobib’ function lists all references and citations
-in your Denote collection that are absent in the global bibliography in
-the ‘*Messages*’ buffer.  Note that this list excludes local Org mode
-bibliographies.  The output of this function is a list of citation keys
+
+File: citar-denote.info,  Node: Find unmatched references and citations,  Prev: Check bibliography keyword,  Up: Quality assurance
+
+6.2 Find unmatched references and citations
+===========================================
+
+The ‘citar-denote-nobib’ function lists all references and citations in
+your Denote collection that are absent in the global bibliography and
+local bibliographies in the ‘*Messages*’ buffer.
+
+   This function first searches for all local bibliographies in Org
+files with the 'citar-denote-keyword'.  A local bibliography is
+indicated with the ‘#+bibliography:’ keyword.
+
+   The output of this function is a list of references and citation keys
 used in Denote that need to be added or corrected.
 
 
-File: citar-denote.info,  Node: Installation and example configuration,  Next: Acknowledgements,  Prev: Quality Assurance,  Up: Top
+File: citar-denote.info,  Node: Installation and example configuration,  Next: Acknowledgements,  Prev: Quality assurance,  Up: Top
 
 7 Installation and example configuration
 ****************************************
@@ -619,8 +648,8 @@ directory paths to suit your preferences.
      ;; Bind all available commands
      :bind (("C-c w d" . citar-denote-dwim)
             ("C-c w e" . citar-denote-open-reference-entry)
-            ("C-c w a" . citar-denote-add-citekey)
-            ("C-c w k" . citar-denote-remove-citekey)
+            ("C-c w a" . citar-denote-add-reference)
+            ("C-c w k" . citar-denote-remove-reference)
             ("C-c w r" . citar-denote-find-reference)
             ("C-c w l" . citar-denote-link-reference)
             ("C-c w f" . citar-denote-find-citation)
@@ -633,7 +662,7 @@ Citar-Denote takes over the note-taking functionality in Citar with a
 minor mode.
 
    You can also install this package directly from GitHub to enjoy the
-latest version (assuming you use Emacs 29 or above.
+latest version (assuming you use Emacs 29 or above).
 
      (unless (package-installed-p 'citar-denote)
      (package-vc-install
@@ -656,6 +685,9 @@ without which this package would not exist.
 Lucas Gruss, Adrian Adermon, Jonathan Sahar, Samuel W.  Flint, Yejun Su,
 Elias Storms, and Rafael Palomar provided valuable suggestions to extend
 functionality.
+
+   Unit test suite and several updates developed with assistance from
+Gemini CLI.
 
    Feel free to raise an issue here on GitHub if you have any questions
 or find bugs or suggestions for enhanced functionality.
@@ -682,28 +714,30 @@ General Public License for more details.
 
 Tag Table:
 Node: Top258
-Node: Principles2153
-Node: Create bibliographic notes4945
-Node: Default file type6245
-Node: Title of a bibliographic note6856
-Node: Bibliographic keywords9068
-Node: Subdirectory10108
-Node: Signature10903
-Node: Create notes using templates11830
-Node: Working with Denote silos14113
-Node: Literature meta notes14775
-Node: Working with existing notes15815
-Node: Open existing bibliographic notes16593
-Node: Open attachments links and notes18024
-Node: Open bibliographic entry18790
-Node: Add references of convert existing notes to bibliographic notes19231
-Node: Remove references from bibliographic notes20065
-Node: Relationships between bibliographic notes20774
-Node: Citation management22047
-Node: Quality Assurance23117
-Node: Installation and example configuration23930
-Node: Acknowledgements26900
-Node: License27672
+Node: Principles2348
+Node: Create bibliographic notes5137
+Node: Default file type6427
+Node: Title of a bibliographic note7077
+Node: Bibliographic keywords9289
+Node: Subdirectory10329
+Node: Signature11124
+Node: Create notes using templates12051
+Node: Working with Denote silos14328
+Node: Literature meta notes14990
+Node: Working with existing notes16032
+Node: Open existing bibliographic notes16782
+Node: Open attachments links and notes18213
+Node: Open bibliographic entry18979
+Node: Add references of convert existing notes to bibliographic notes19420
+Node: Remove references from bibliographic notes20254
+Node: Relationships between bibliographic notes20963
+Node: Citation management22236
+Node: Quality assurance23305
+Node: Check bibliography keyword23569
+Node: Find unmatched references and citations24055
+Node: Installation and example configuration24786
+Node: Acknowledgements27761
+Node: License28616
 
 End Tag Table
 

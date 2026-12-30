@@ -25,11 +25,11 @@
 @node Top
 @top Citar-Denote Manual
 
-Taking notes about the articles and books is essential to intellectual life. Many note-taking systems can connect to a bibliographic database (such as a plain text Bib@TeX{} file or external software such as Zotero).
+Taking notes about the articles and books is essential to intellectual life. The reader might just scribble in the margins of the book or keep a dedicated notebook. Many electronic note-taking systems can connect to a bibliographic database (such as a plain text Bib@TeX{} file or external software such as Zotero).
 
-These databases are helpful when you need to add citations to your writing. Electronic bibliographies also help you create and find notes related to your literature collection and provide access to related materials, such as online sources and files stored on your computer.
+These databases are helpful when you need to add citations to your writing. Electronic bibliographies also help you create and find notes related to your literature collection and provide access to related materials@comma{} such as online sources and files stored on your computer.
 
-Citar-Denote integrates the @uref{https://github.com/emacs-citar/citar, Citar} bibliography package with the Denote note-taking system:  @ref{Top,Denote,,denote,}  Citar lets you browse and act on bibliographic data in Bib@TeX{}, Bib@LaTeX{} or JSON format. Denote is a versatile Emacs package for taking and managing notes and associated files. Combining these two packages enables linking Denote notes to your bibliography, providing a complete solution for documenting literature reviews.
+Citar-Denote integrates the @uref{https://github.com/emacs-citar/citar, Citar} bibliography package with the Denote note-taking system:  @ref{Top,Denote,,denote,}  Citar lets you browse and act on bibliographic data in Bib@TeX{}@comma{} Bib@LaTeX{} or JSON format. Denote is a versatile Emacs package for taking and managing notes and associated files. Combining these two packages enables linking Denote notes to your bibliography@comma{} providing a complete solution for documenting literature reviews.
 
 @end ifnottex
 
@@ -39,7 +39,7 @@ Citar-Denote integrates the @uref{https://github.com/emacs-citar/citar, Citar} b
 * Working with existing notes::
 * Relationships between bibliographic notes::
 * Citation management::
-* Quality Assurance::
+* Quality assurance::
 * Installation and example configuration::
 * Acknowledgements::
 * License::
@@ -61,10 +61,15 @@ Create bibliographic notes
 Working with existing notes
 
 * Open existing bibliographic notes::
-* Open attachments, links and notes: Open attachments links and notes. 
+* Open attachments@comma{} links and notes: Open attachments links and notes. 
 * Open bibliographic entry::
 * Add references of convert existing notes to bibliographic notes::
 * Remove references from bibliographic notes::
+
+Quality assurance
+
+* Check bibliography keyword::
+* Find unmatched references and citations::
 
 @end detailmenu
 @end menu
@@ -78,18 +83,18 @@ A bibliographic note is a file that refers to one or more pieces of literature i
 @item
 Reference: Relates the whole file to one or more publications (a bibliographic note). Indicated by the reference line in the front matter and the @samp{bib} keyword.
 @item
-Citation: A citation inside a note mentions one or more publications. A citation relates a portion of the note's content to a publication, @ref{Citations,Org mode citations,,org,}
+Citation: A citation inside a note mentions one or more publications. A citation relates a portion of the note's content to a publication@comma{} @ref{Citations,Org mode citations,,org,}
 @end itemize
 
-The Citar-Denote package maintains a many-to-many relationship between your notes and your bibliography through references. Each item in the bibliography can have one or more notes, and each note can reference one or more pieces of literature.
+The Citar-Denote package maintains a many-to-many relationship between your notes and your bibliography through references. Each item in the bibliography can have one or more notes@comma{} and each note can reference one or more pieces of literature.
 
-You can create a collection of atomic notes for a single publication or write a complete literature review assorted references within one note. For example, you could write a note about each book chapter or a single literature review note for a collection of journal articles about a shared topic.
+You can create a collection of atomic notes for a single publication or write a complete literature review assorted references within one note. For example@comma{} you could write a note about each book chapter or a single literature review note for a collection of journal articles about a shared topic.
 
-The package requires a stable link between the collection of notes and the bibliography to enable references. The most common behaviour for bibliography packages in Emacs is that the filename for the relevant note includes the citation key to link it to the bibliography (e.g., @samp{marcuse_1969_essay.org}). However, Denote follows a strict naming convention, so this approach to linking notes and literature is not feasible.
+The package requires a stable link between the collection of notes and the bibliography to enable references. The most common behaviour for bibliography packages in Emacs is that the filename for the relevant note includes the citation key to link it to the bibliography (e.g. @samp{marcuse_1969_essay.org}). However@comma{} Denote follows a strict naming convention@comma{} so this approach to linking notes and literature is not feasible.
 
-In Citar-Denote, the citation key is part of the front matter of Denote files through the @samp{reference} line.
+In Citar-Denote@comma{} the citation key is part of the front matter of Denote files through the @samp{reference} keyword.
 
-Citar-Denote stores the relationship between citation keys and note files in a cache. The package regenerates this cache after you edit a bibliography file or call any Citar functions. Each bibliographic note is marked with the configurable @samp{bib} file tag (@code{citar-denote-keyword}). This tag reduces the search space to generate the cache.
+Citar-Denote stores the relationship between citation keys and notes in a cache. The package regenerates this cache after you edit a bibliography file or call any Citar functions. Each bibliographic note is marked with the configurable @samp{bib} file tag (@code{citar-denote-keyword}). This tag reduces the search space to generate the cache.
 
 The front matter for a bibliographic Org mode note looks something like this:
 
@@ -101,16 +106,16 @@ The front matter for a bibliographic Org mode note looks something like this:
 #+reference:  marcuse_1969_essay
 @end example
 
-Depending on the size of your digital garden, searching through all notes for citations can take a moment. The citations search mechanism uses the @samp{xref} system. You can improve the search process by installing the faster @uref{https://github.com/BurntSushi/ripgrep, ripgrep} program and setting @code{xref-search-program} to @samp{ripgrep}.
+Depending on the size of your digital garden@comma{} searching through all notes for citations can take a moment. The citations search mechanism uses the @samp{xref} system. You can improve the search process by installing the faster @uref{https://github.com/BurntSushi/ripgrep, ripgrep} program and setting @code{xref-search-program} to @samp{ripgrep}.
 
 @node Create bibliographic notes
 @chapter Create bibliographic notes
 
-Open the Citar interface with @code{citar-create-note}. The letters at the start of the Citar menu indicate whether the entry has a link (@samp{L}), note (@samp{N}), attachment (@samp{F}) or is cited in the current buffer (@samp{C}). Select the entry you want to create a note for, hit return and follow the prompts to create a new note.
+Open the Citar interface with @code{citar-create-note}. The letters at the start of the Citar menu indicate whether the entry has a link (@samp{L})@comma{} note (@samp{N})@comma{} attachment (@samp{F}) or is cited in the current buffer (@samp{C}). Select the entry you want to create a note for@comma{} hit return and follow the prompts to create a new note.
 
-If a note already exists, you can open it from within the Citar menu. To enable multiple notes for bibliographic items, set the @code{citar-open-always-create-notes} variable to @samp{t}.
+If a note already exists@comma{} you can open it from within the Citar menu. To enable multiple notes for bibliographic items@comma{} set the @code{citar-open-always-create-notes} variable to @samp{t}.
 
-When the literature has an electronic file registered and the @code{citar-denote-open-attachment} variable is @code{non-nil}, then the first registered file will be opened in another window when creating a new note. Customise this variable to change this behaviour.
+When the literature has an electronic file registered and the @code{citar-denote-open-attachment} variable is @code{non-nil}@comma{} then the first registered file opens in another window when creating a new note. Customise this variable to change this behaviour.
 
 Various configuration options are available to customise how Citar-Denote creates bibliographic notes.
 
@@ -128,11 +133,11 @@ Various configuration options are available to customise how Citar-Denote create
 @node Default file type
 @section Default file type
 
-You can create bibliographic notes for each file type that Denote supports: Org mode, two Markdown flavours and plain text.
+You can create bibliographic notes for each file type that Denote supports: Org mode@comma{} two Markdown flavours and plain text.
 
-Citar-Denote uses the default type set by the @code{denote-file-type} variable, which you can override with @code{citar-denote-file-type} to use a different type for bibliographic notes.
+Citar-Denote uses the default type set by the @code{denote-file-type} variable@comma{} which you can override with @code{citar-denote-file-type} to use a different type for bibliographic notes.
 
-Please note that citations only works in Org mode. Citation mechanisms exist for Markdown, but these are not standardised.
+Please note that citations only work in Org mode. Citation mechanisms exist for Markdown@comma{} but these are not standardised and not supported in @samp{citar-denote}.
 
 @node Title of a bibliographic note
 @section Title of a bibliographic note
@@ -152,7 +157,7 @@ The default title for a new note is the title of the bibliographic entry. You ca
 Fallback option or @samp{nil}: The citation key
 @end enumerate
 
-For example, using this citation: Coppa, Hass, Peck, Burger (2008) @emph{Performing Magic on the Western Stage: From the Eighteenth Century to the Present}, Palgrave Macmillan. The five options result in:
+For example@comma{} using this citation: Coppa@comma{} Hass@comma{} Peck@comma{} Burger (2008) @emph{Performing Magic on the Western Stage: From the Eighteenth Century to the Present}@comma{} Palgrave Macmillan. The five options result in:
 
 @enumerate
 @item
@@ -162,54 +167,54 @@ For example, using this citation: Coppa, Hass, Peck, Burger (2008) @emph{Perform
 @item
 @samp{author-year-title}: ``Coppa et al. (2008) Performing Magic on the Western Stage: From the Eighteenth Century to the Present''.
 @item
-@samp{full}: ``Coppa, Hass, Peck, Burger (2008) @emph{Performing Magic on the Western Stage: From the Eighteenth Century to the Present}, Palgrave Macmillan''.
+@samp{full}: ``Coppa@comma{} Hass@comma{} Peck@comma{} Burger (2008) @emph{Performing Magic on the Western Stage: From the Eighteenth Century to the Present}@comma{} Palgrave Macmillan''.
 @item
 @samp{nil}: ``coppa@math{_2008}@math{_perf}''.
 @end enumerate
 
 Using @samp{author-year} and @samp{author-year-title} allows for some further configuration.
 
-For entries with more than one author, you can specify the maximum number of names with @code{citar-denote-title-format-authors}, which is one by default. When the number of defined authors exceeds this number, ``et al.'' is added after the last author name. All authors are listed when this variable exceeds the number of defined authors.
+For entries with more than one author@comma{} you can specify the maximum number of names with @code{citar-denote-title-format-authors}@comma{} which is one by default. When the number of defined authors exceeds this number@comma{} ``et al.'' is added after the last author name. All authors are listed when this variable exceeds the number of defined authors.
 
-The default term between authors is ``and'', which can be changed by customising @code{citar-denote-title-format-andstr}.
+The default term between authors is ``and''@comma{} which can be changed by customising @code{citar-denote-title-format-andstr}.
 
-For example, when using the @samp{author-year} option and up to three authors and ``&'' as a connecting term, the title for the example above becomes ``Coppa, Hass & Peck et al. (2008).''
+For example@comma{} when using the @samp{author-year} option and up to three authors and ``&'' as a connecting term@comma{} the title for the example above becomes ``Coppa@comma{} Hass & Peck et al. (2008).''
 
 @node Bibliographic keywords
 @section Bibliographic keywords
 
 Every new bibliographic note includes the @samp{bib} file tag. This tag minimises the search space when caching notes to accelerate the process.
 
-The @code{citar-denote-keyword} variable lets you change the tag to something else. For example, if your primary language is Welsh, you might want to change it to @samp{llenyddiaeth} (literature).
+The @code{citar-denote-keyword} variable lets you change the tag to something else. For example@comma{} if your primary language is Welsh@comma{} you might want to change it to @samp{llenyddiaeth} (literature).
 
-Changing the default keyword requires updating all your bibliographic notes because the package only recognises a single string. The Denote-Explorer package provides a function to rename Denote keywords, @ref{Managing Keywords,Denote-Explorer,,denote-explore,}
+Changing the default keyword requires updating all your bibliographic notes because the package only recognises a single string. The Denote-Explorer package provides a function to rename Denote keywords@comma{} @ref{Managing Keywords,Denote-Explorer,,denote-explore,}
 
-When @code{citar-denote-use-bib-keywords} is non-nil, Citar-Denote extracts the available keywords from the Bib@TeX{} @samp{keywords} field and uses these as Denote file tags, in addition to the @code{citar-denote-keyword}.
+When @code{citar-denote-use-bib-keywords} is non-nil@comma{} Citar-Denote extracts the available keywords from the Bib@TeX{} @samp{keywords} field and uses these as Denote file tags@comma{} in addition to the @code{citar-denote-keyword}.
 
 @node Subdirectory
 @section Subdirectory
 
 All new notes are stored in the location specified by @samp{denote-directory}.
 
-If you like storing your bibliographic notes in a subdirectory, set the @code{citar-denote-subdir} variable to @samp{t}. Denote now asks for a subdirectory when creating a new bibliographic note.
+If you like storing your bibliographic notes in a subdirectory@comma{} set the @code{citar-denote-subdir} variable to @samp{t}. Denote now asks for a subdirectory when creating a new bibliographic note.
 
-When the content of this variable is a string, Denote saves the note in a subdirectory with that name under @samp{denote-directory}. For example, if this variable is ``literature'', all bibliographic notes are stored under @samp{denote-directory/literature/}. The first time you save a new note, Emacs will confirm before creating the new directory.
+When the content of this variable is a string@comma{} Denote saves the note in a subdirectory with that name under @samp{denote-directory}. For example@comma{} if this variable is ``literature''@comma{} all bibliographic notes are stored under @samp{denote-directory/literature/}. The first time you save a new note@comma{} Emacs will confirm before creating the new directory.
 
 @node Signature
 @section Signature
 
-When the @code{citar-denote-signature} variable is @samp{'ask}, Denote will ask for a signature when creating a new bibliographic note.
+When the @code{citar-denote-signature} variable is @samp{'ask}@comma{} Denote will ask for a signature when creating a new bibliographic note.
 
-When this variable is set at @samp{'citekey}, the citation key forms the basis of the signature. Please note that Denote changes or removes punctuation in the citation key to enforce compliance with its file naming convention. For example, when the citation key is @samp{einstein_1905}, the signature becomes @samp{einstein=2005}.
+When this variable is set at @samp{'citekey}@comma{} the citation key forms the basis of the signature. Please note that Denote changes or removes punctuation in the citation key to enforce compliance with its file naming convention. For example@comma{} when the citation key is @samp{einstein_1905}@comma{} the signature becomes @samp{einstein=1905}.
 
-For users of the Denote-Sequence package, literature notes can also be created as the child of an existing sequence by setting this variable to @samp{'sequence}.  Refer to the Denote-Sequence manual for further information about using signatures as sequences, @ref{Top,,,denote-sequence,}.
+For users of the Denote-Sequence package@comma{} literature notes can also be created as the child of an existing sequence by setting this variable to @samp{'sequence}.  Refer to the Denote-Sequence manual for further information about using signatures as sequences@comma{} @ref{Top,,,denote-sequence,}.
 
 @node Create notes using templates
 @section Create notes using templates
 
-Denote includes provisions to create templates for new notes. This functionality enables you to define standard headings for bibliographic notes, other headings for meta notes, or whatever else you might need, @ref{The denote-templates option,Denote templates,,denote,}
+Denote includes provisions to create templates for new notes. This functionality enables you to define standard headings for bibliographic notes@comma{} other headings for meta notes@comma{} or whatever else you might need@comma{} @ref{The denote-templates option,Denote templates,,denote,}
 
-To include templates in new bibliographic notes, set @code{citar-denote-template} to either:
+To include templates in new bibliographic notes@comma{} set @code{citar-denote-template} to either:
 
 @itemize
 @item
@@ -227,14 +232,14 @@ The example below lets the user choose between a note with two headings (Abstrac
       citar-denote-template 'biblio)
 @end lisp
 
-Templates can also contain citation macros to expand fields from the bibliographic entry in the new note. You can use any field available in the bibliography. For example, use @samp{%^@{title@}} to expand the title of the publication. Citar has two special field names not used in Bib@TeX{}:
+Templates can also contain citation macros to expand fields from the bibliographic entry in the new note. You can use any field available in the bibliography. For example@comma{} use @samp{%^@{title@}} to expand the title of the publication. Citar has two special field names not used in Bib@TeX{}:
 
 @example
 - %^@{=key=@}: Citation key
-- %^@{=type=@}: Publication type (book, article etc.)
+- %^@{=type=@}: Publication type (book@comma{} article etc.)
 @end example
 
-Citar-Denote also provides three special macros:
+Citar-Denote also provides special macros:
 
 @itemize
 @item
@@ -261,29 +266,29 @@ The use case below is an expanded version of the example above but with a citati
 
 All Citar-Denote commands detect the current silo and act accordingly.
 
-A convenience command is available to select a silo before creating a new bibliographic note, using functionality from the Denote-Silos package, @ref{Top,Denote silo,,denote-silo,}.
+A convenience command is available to select a silo before creating a new bibliographic note@comma{} using functionality from the Denote-Silos package@comma{} @ref{Top,Denote silo,,denote-silo,}.
 
 Using @code{citar-denote-create-silo-note} activates the extended silo commands in Denote-Silo. This enhancement lets you select a silo defined in @code{denote-silo-directories}.
 
 @node Literature meta notes
 @section Literature meta notes
 
-If you have a set of notes from the same book and use Org mode, you can create a meta note to combine the relevant notes. This note can have automated links to all related references with dynamic blocks or display the content of serval notes (transclusion).
+If you have a set of notes from the same book and use Org mode@comma{} you can create a meta note to combine the relevant notes. This note can have automated links to all related references with dynamic blocks or display the content of multiple notes (transclusion).
 
-The most convenient way to create a meta note that combines literature notes from a single publication is to add the citation key in the signature, as explained above. You can then use the signature as the regular expression for the block.
+The most convenient way to create a meta note that combines literature notes from a single publication is to add the citation key in the signature@comma{} as explained above. You can then use the signature as the regular expression for the block.
 
-Other options include creating a meta note for an author or a specific subject matter. Dynamic blocks, provided by the Denote-Org package can help group relevant notes if they include the same character string in their file names, which you can fetch with a regular expression.
+Other options include creating a meta note for an author or a specific subject matter. Dynamic blocks@comma{} provided by the Denote-Org package can help group relevant notes if they include the same character string in their file names@comma{} which you can fetch with a regular expression.
 
-For more information on meta notes, @ref{Top,Denote-Org,,denote-org,}
+For more information on meta notes@comma{} @ref{Top,Denote-Org,,denote-org,}
 
 @node Working with existing notes
 @chapter Working with existing notes
 
-Once you have created some bibliographic notes, you might want to access and modify them. You can access the attachments, links and other notes associated with references from within via the Citar menu (@code{citar-open}). Entries with a note are indicated with an @samp{N} in the third column.
+Once you have created some bibliographic notes@comma{} you might want to access and modify them. You can access the attachments@comma{} links and other notes associated with references with @code{citar-open}. Entries with a note are indicated with an @samp{N} in the third column.
 
 @menu
 * Open existing bibliographic notes::
-* Open attachments, links and notes: Open attachments links and notes. 
+* Open attachments@comma{} links and notes: Open attachments links and notes. 
 * Open bibliographic entry::
 * Add references of convert existing notes to bibliographic notes::
 * Remove references from bibliographic notes::
@@ -292,43 +297,43 @@ Once you have created some bibliographic notes, you might want to access and mod
 @node Open existing bibliographic notes
 @section Open existing bibliographic notes
 
-Two entry points are available to find notes related to literature, either as references or as citations.
+Two entry points are available to find notes related to literature@comma{} either as references or as citations.
 
 Use @code{citar-denote-open-note} to open the Citar menu with only entries with one or more associated notes. Select your target and hit Return.
 
-Citar provides a list of resources for the selected entry: attachments, existing notes, links and an option to create an additional note. Select the note you seek, hit Return again and select the Denote file you want to open. 
+Citar provides a list of resources for the selected entry: attachments@comma{} existing notes@comma{} links and an option to create an additional note. Select the note you seek@comma{} hit Return again and select the Denote file you want to open. 
 
-The previous function shows all literature with one or more bibliographic note(s) linked through a reference line. The @code{citar-denote-find-citation} function lists all bibliographic entries cited inside your Denote collection. When only one note cites the selected entry, this file is opened. When multiple files cite the chosen entry, you must pick which file to open.
+The previous function shows all literature with one or more bibliographic note(s) linked through a reference line. The @code{citar-denote-find-citation} function lists all bibliographic entries cited inside your Denote collection. When only one note cites the selected entry@comma{} this file is opened. When multiple files cite the chosen entry@comma{} you must pick which file to open.
 
-By default, this function only looks at citations in your document. Setting the @code{citar-denote-cite-includes-reference} to non-nil includes references in the completion candidates.
+By default@comma{} this function only looks at citations in your document. Setting the @code{citar-denote-cite-includes-reference} to non-nil includes references in the completion candidates.
 
-The @code{citar-open-note} command provides a list of all registered literature notes in the minibuffer, without first selecting from the bibliography.
+The @code{citar-open-note} command provides a list of all registered literature notes in the minibuffer@comma{} without first selecting from the bibliography.
 
 @node Open attachments links and notes
-@section Open attachments, links and notes
+@section Open attachments@comma{} links and notes
 
-The @code{citar-denote-dwim} function provides access to the Citar menu, from where you can open attachments, other notes, and links related to the citation references associated with the current Denote buffer.
+The @code{citar-denote-dwim} function provides access to the Citar menu@comma{} from where you can open attachments@comma{} other notes@comma{} and links related to the citation references associated with the current Denote buffer.
 
-Select the required bibliographic item when there is more than one reference. You can then select the attachment, link, or note you would like to access and hit Return, after which you will choose your link, note, or attachment. Alternatively, you can also create a new note for that reference.
+Select the required bibliographic item when there is more than one reference. You can then select the attachment@comma{} link@comma{} or note you would like to access and hit Return@comma{} after which you will choose your link@comma{} note@comma{} or attachment. Alternatively@comma{} you can also create a new note for that reference.
 
 @node Open bibliographic entry
 @section Open bibliographic entry
 
-The @code{citar-denote-open-reference-entry} function opens the bibliographic entry (Bib@TeX{}, Bib@LaTeX{} or CSL file) for a selected reference, from where you can edit the data.
+The @code{citar-denote-open-reference-entry} function opens the bibliographic entry (Bib@TeX{}@comma{} Bib@LaTeX{} or CSL file) for a selected reference@comma{} from where you can edit the data.
 
 @node Add references of convert existing notes to bibliographic notes
 @section Add references of convert existing notes to bibliographic notes
 
-The @code{citar-denote-add-reference} command adds one or more citation keys to the reference line. This command converts an existing Denote file to a bibliographic note when no existing reference line exists. When converting a regular Denote file, the function adds the @code{citar-denote-keyword} to the front matter and renames the file accordingly.
+The @code{citar-denote-add-reference} command adds one or more citation keys to the reference line. This command converts an existing Denote file to a bibliographic note when no existing reference line exists. When converting a regular Denote file@comma{} the function adds the @code{citar-denote-keyword} to the front matter and renames the file accordingly.
 
 Using the universal argument @samp{C-u} lets you select entries that are not yet referenced or cited in your Denote files.
 
 @node Remove references from bibliographic notes
 @section Remove references from bibliographic notes
 
-You remove citation references with the @code{citar-denote-remove-reference} command. Suppose the current buffer references more than one piece of literature. In that case, you must select the unwanted item in the minibuffer.
+You remove citation references with the @code{citar-denote-remove-reference} command. Suppose the current buffer references more than one piece of literature. In that case@comma{} you must select the unwanted item in the minibuffer.
 
-When no more reference items are left, @code{citar-denote-keyword} is removed, and the file is renamed.
+When no more reference items are left@comma{} @code{citar-denote-keyword} is removed@comma{} and the file is renamed.
 
 You can of course also manually edit your file and add and remove reference citation keys.
 
@@ -339,39 +344,54 @@ Bibliographic notes rarely exist in solitude. A note might be one of a series ab
 
 The @code{citar-denote-find-reference} function finds any notes where another note references or cites the selected reference from the active buffer. A warning appears in the minibuffer when the selected reference is not found in any Denote files or you are not in a Denote file. 
 
-If you would like to know whether one of the references in the current buffer is also referenced in another note, then use @code{citar-denote-dwim}, discussed above.
+If you would like to know whether one of the references in the current buffer is also referenced in another note@comma{} then use @code{citar-denote-dwim}@comma{} discussed above.
 
-Denote has excellent capabilities for linking notes to each other. You can use this facility to link to any other bibliographic note in your collection. The @code{citar-denote-link-reference} function asks you to select a bibliographic entry for which a note exists. It then creates a link to the relevant note in the current Denote buffer. If more than one note exists for the selected publication, you first choose which note you like to link to.
+Denote has excellent capabilities for linking notes to each other. You can use this facility to link to any other bibliographic note in your collection. The @code{citar-denote-link-reference} function asks you to select a bibliographic entry for which a note exists. It then creates a link to the relevant note in the current Denote buffer. If more than one note exists for the selected publication@comma{} you first choose which note you like to link to.
 
 @node Citation management
 @chapter Citation management
 
 What is the point of building a bibliography without using each entry as a citation or a reference in a bibliographic note? These last two commands let you cite literature or create a new bibliographic note for any item not used in your Denote collection.
 
-The @code{citar-denote-nocite} function opens the Citar menu. It shows all items in your bibliography that are neither cited nor referenced. From there, you can create a new bibliographic note, follow a link or read the associated file(s). If your Denote collection references or cites all items in your bibliography, a message appears in the minibuffer: ``No associated resources''. 
+The @code{citar-denote-nocite} function opens the Citar menu. It shows all items in your bibliography that are neither cited nor referenced. From there@comma{} you can create a new bibliographic note@comma{} follow a link or read the associated file(s). If your Denote collection references or cites all items in your bibliography@comma{} a message appears in the minibuffer: ``No associated resources''. 
 
 The @code{citar-denote-cite-nocite} function cites any unused bibliographic items. This function only works when the active buffer is a Denote Org mode note.
 
-Please note that these functions only recognises citations in Org files.
+Please note that these functions only recognise citations in Org files.
 
-@node Quality Assurance
-@chapter Quality Assurance
+@node Quality assurance
+@chapter Quality assurance
+
+@menu
+* Check bibliography keyword::
+* Find unmatched references and citations::
+@end menu
+
+@node Check bibliography keyword
+@section Check bibliography keyword
 
 The @code{citar-denote-check-keywords} function reviews all Denote notes and does the following:
 
 @itemize
 @item
-Remove bib keyword when no reference, but @code{citar-denote-keyword} is present.
+Remove bib keyword when no reference@comma{} but @code{citar-denote-keyword} is present.
 @item
-Add bib keyword when refenece is present, but @code{citar-denote-keyword} is missing.
+Add bib keyword when reference is present@comma{} but @code{citar-denote-keyword} is missing.
 @end itemize
 
-The @code{citar-denote-nobib} function lists all references and citations in your Denote collection that are absent in the global bibliography in the @samp{*Messages*} buffer. Note that this list excludes local Org mode bibliographies. The output of this function is a list of citation keys used in Denote that need to be added or corrected.
+@node Find unmatched references and citations
+@section Find unmatched references and citations
+
+The @code{citar-denote-nobib} function lists all references and citations in your Denote collection that are absent in the global bibliography and local bibliographies in the @samp{*Messages*} buffer.
+
+This function first searches for all local bibliographies in Org files with the `citar-denote-keyword`. A local bibliography is indicated with the @code{#+bibliography:} keyword.
+
+The output of this function is a list of references and citation keys used in Denote that need to be added or corrected.
 
 @node Installation and example configuration
 @chapter Installation and example configuration
 
-This package is available in MELPA@. The example below provides a minimum configuration for both Citar and Denote. The minimum required configuration for Citar is to set the list of bibliography files. Using Org mode citations, you can set this variable the same as @code{org-cite-global-bibliography}. This configuration also sets Citar to accept multiple notes per reference.
+This package is available in MELPA@. The example below provides a minimum configuration for both Citar and Denote. The minimum required configuration for Citar is to set the list of bibliography files. Using Org mode citations@comma{} you can set this variable the same as @code{org-cite-global-bibliography}. This configuration also sets Citar to accept multiple notes per reference.
 
 @lisp
 (use-package citar
@@ -417,8 +437,8 @@ The citar-Denote configuration includes all configurable variables with their pa
 ;; Bind all available commands
 :bind (("C-c w d" . citar-denote-dwim)
        ("C-c w e" . citar-denote-open-reference-entry)
-       ("C-c w a" . citar-denote-add-citekey)
-       ("C-c w k" . citar-denote-remove-citekey)
+       ("C-c w a" . citar-denote-add-reference)
+       ("C-c w k" . citar-denote-remove-reference)
        ("C-c w r" . citar-denote-find-reference)
        ("C-c w l" . citar-denote-link-reference)
        ("C-c w f" . citar-denote-find-citation)
@@ -429,7 +449,7 @@ The citar-Denote configuration includes all configurable variables with their pa
 
 You can use the standard configurations for Citar and Denote. Citar-Denote takes over the note-taking functionality in Citar with a minor mode.
 
-You can also install this package directly from GitHub to enjoy the latest version (assuming you use Emacs 29 or above.
+You can also install this package directly from GitHub to enjoy the latest version (assuming you use Emacs 29 or above).
 
 @lisp
 (unless (package-installed-p 'citar-denote)
@@ -441,21 +461,23 @@ You can also install this package directly from GitHub to enjoy the latest versi
 @node Acknowledgements
 @chapter Acknowledgements
 
-This code would only have existed with the help of Protesilaos Stavrou, developer of Denote and Citar developer Bruce D'Arcus.
+This code would only have existed with the help of Protesilaos Stavrou@comma{} developer of Denote and Citar developer Bruce D'Arcus.
 
-In addition, Joel Lööw and Noboru Ota made significant contributions, without which this package would not exist.
+In addition@comma{} Joel Lööw and Noboru Ota made significant contributions@comma{} without which this package would not exist.
 
-Troy Figiel, Taha Aziz, Ben Ali, Guillermo Navarro, Colin McLear, Lucas Gruss, Adrian Adermon, Jonathan Sahar, Samuel W@. Flint, Yejun Su, Elias Storms, and Rafael Palomar provided valuable suggestions to extend functionality.
+Troy Figiel@comma{} Taha Aziz@comma{} Ben Ali@comma{} Guillermo Navarro@comma{} Colin McLear@comma{} Lucas Gruss@comma{} Adrian Adermon@comma{} Jonathan Sahar@comma{} Samuel W@. Flint@comma{} Yejun Su@comma{} Elias Storms@comma{} and Rafael Palomar provided valuable suggestions to extend functionality.
+
+Unit test suite and several updates developed with assistance from Gemini CLI@.
 
 Feel free to raise an issue here on GitHub if you have any questions or find bugs or suggestions for enhanced functionality.
 
 @node License
 @chapter License
 
-This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License or (at your option) any later version.
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation@comma{} either version 3 of the License or (at your option) any later version.
 
-This program is distributed in the hope that it will be useful but WITHOUT ANY WARRANTY, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE@. See the GNU General Public License for more details.
+This program is distributed in the hope that it will be useful but WITHOUT ANY WARRANTY@comma{} INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE@. See the GNU General Public License for more details.
 
-For a full copy of the GNU General Public License, see @uref{https://www.gnu.org/licenses/}.
+For a full copy of the GNU General Public License@comma{} see @uref{https://www.gnu.org/licenses/}.
 
 @bye
