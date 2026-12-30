@@ -42,6 +42,8 @@
 (require 'denote)
 (require 'dash)
 (require 'citar)
+(require 'org-element)
+(require 'cl-lib)
 (eval-when-compile
   (require 'subr-x))
 
