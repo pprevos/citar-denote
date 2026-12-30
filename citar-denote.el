@@ -473,7 +473,7 @@ There are four special citation macros:
   (let* ((description-file-alist
           (mapcar
            (lambda (file)
-             (cons (denote--link-get-description file) file))
+             (cons (denote-get-link-description file) file))
            files))
          (selected-description (completing-read "Select note: " description-file-alist))
          (selected-file (cdr (assoc selected-description description-file-alist))))
@@ -568,7 +568,7 @@ bibliographic entries cited in Denote files."
                          (denote-extract-id-from-string
                           (if (= (length files) 1)
                               (car files)
-                            (denote-select-linked-file-prompt files)))))
+                            (denote-select-from-files-prompt files)))))
              (goto-char (point-min))
              (search-forward citekey))
     (message "No citations of %s found in Denote files" citekey)))
@@ -579,7 +579,7 @@ bibliographic entries cited in Denote files."
 When more than one bibliographic item is referenced, select item first."
   (interactive)
   (let ((file (buffer-file-name)))
-    (if (and file (denote-file-is-note-p file))
+    (if (and file (denote-file-has-denoted-filename-p file))
         (if-let* ((keys (citar-denote--retrieve-references file))
                   (key (if (= (length keys) 1)
                            (car keys)
@@ -613,7 +613,7 @@ With universal argument choose from entries not yet used in Denote (NOCITE).
 Add `citar-denote-bibkey' keyword when no existing reference exists."
   (interactive "P")
   (if-let* ((file (buffer-file-name))
-            (denote-p (denote-file-is-note-p file))
+            (denote-p (denote-file-has-denoted-filename-p file))
             (citekeys (if nocite
                           (citar-denote--get-nocite)
                         (citar-denote--get-non-referenced file))))
@@ -660,7 +660,7 @@ If the only or last reference is removed, also remove `citar-denote-keyword'."
 When more than one bibliographic item is referenced, select item first."
   (interactive)
   (let ((file (buffer-file-name)))
-    (if (and file (denote-file-is-note-p file))
+    (if (and file (denote-file-has-denoted-filename-p file))
         (let* ((citekeys (citar-denote--retrieve-references file))
                (citekey (when citekeys
                           (if (= (length citekeys) 1)
@@ -686,7 +686,7 @@ When more than one bibliographic item is referenced, select item first."
   "Insert a Denote link to a bibliographic note using Citar selection."
   ;; https://github.com/pprevos/citar-denote/issues/20
   (interactive)
-  (if (denote-file-is-note-p (buffer-file-name))
+  (if (denote-file-has-denoted-filename-p (buffer-file-name))
       (let* ((citekey (citar-select-refs
 		       :filter (citar-denote--has-notes)
 		       :multiple nil))
@@ -698,7 +698,7 @@ When more than one bibliographic item is referenced, select item first."
              (file-type (denote-filetype-heuristics file))
              (description (read-string
                            "Description: "
-                           (denote--link-get-description file))))
+                           (denote-get-link-description file))))
         (denote-link file file-type description))
     (message "Buffer is not a Denote file")))
 
@@ -714,7 +714,7 @@ When more than one bibliographic item is referenced, select item first."
 (defun citar-denote-cite-nocite ()
   "Cite bibliographic entries not cited or referenced in Denote files."
   (interactive)
-  (if (denote-file-is-note-p (buffer-file-name))
+  (if (denote-file-has-denoted-filename-p (buffer-file-name))
       (if-let (citations (citar-denote--get-nocite))
 	  (citar-insert-citation citations)
 	(message "All bibliogary entries have been cited or referenced"))
