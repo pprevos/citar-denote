@@ -563,7 +563,7 @@ bibliographic entries cited in Denote files."
                        :filter (citar-denote--has-citekeys citations))))
        (list citekey)
      (user-error "No citations found in Denote files")))
-  (if-let ((files (citar-denote--retrieve-cite-files citekey)))
+  (if-let* ((files (citar-denote--retrieve-cite-files citekey)))
       (progn (find-file (denote-get-path-by-id
                          (denote-extract-id-from-string
                           (if (= (length files) 1)
@@ -705,8 +705,8 @@ When more than one bibliographic item is referenced, select item first."
 ;;;###autoload
 (defun citar-denote-nocite ()
   "Open bibliographic entries not cited or referenced in Denote files with Citar."
-  (interactive)
-  (if-let ((citekeys (citar-denote--get-nocite)))
+  (interactve)
+  (if-let* ((citekeys (citar-denote--get-nocite)))
       (citar-open citekeys)
     (message "All bibliogary entries have been cited or referenced")))
 
@@ -715,7 +715,7 @@ When more than one bibliographic item is referenced, select item first."
   "Cite bibliographic entries not cited or referenced in Denote files."
   (interactive)
   (if (denote-file-has-denoted-filename-p (buffer-file-name))
-      (if-let (citations (citar-denote--get-nocite))
+      (if-let* (citations (citar-denote--get-nocite))
 	  (citar-insert-citation citations)
 	(message "All bibliogary entries have been cited or referenced"))
     (message "Buffer is not a Denote file")))
