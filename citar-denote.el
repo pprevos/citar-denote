@@ -730,8 +730,7 @@ Searches for dead citation keys in the global bibliograhy and local
 bibliographies for Org files with the `citar-denote-keyword'."
   (interactive)
   (let* ((local-bibs (citar-denote--extract-local-bibliographies))
-         (global-bibs (directory-files ews-bibtex-directory t
-				       "^[A-Z|a-z|0-9].+.bib$"))
+         (global-bibs (citar--bibliography-files 'global))
 	 (citar-bibliography (append global-bibs local-bibs))
 	 (bibliography (hash-table-keys (citar-get-entries)))
          (citations (citar-denote--extract-citations))
