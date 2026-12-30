@@ -717,7 +717,7 @@ When more than one bibliographic item is referenced, select item first."
   "Cite bibliographic entries not cited or referenced in Denote files."
   (interactive)
   (if (denote-file-has-denoted-filename-p (buffer-file-name))
-      (if-let* (citations (citar-denote--get-nocite))
+      (if-let* ((citations (citar-denote--get-nocite)))
 	  (citar-insert-citation citations)
 	(message "All bibliogary entries have been cited or referenced"))
     (message "Buffer is not a Denote file")))
