@@ -707,7 +707,7 @@ When more than one bibliographic item is referenced, select item first."
 ;;;###autoload
 (defun citar-denote-nocite ()
   "Open bibliographic entries not cited or referenced in Denote files with Citar."
-  (interactve)
+  (interactive)
   (if-let* ((citekeys (citar-denote--get-nocite)))
       (citar-open citekeys)
     (message "All bibliogary entries have been cited or referenced")))
