@@ -258,14 +258,12 @@ citation key CITEKEY."
   (with-temp-buffer
     (insert-file-contents file)
     (goto-char (point-min))
-    (let ((trims "[ \t\n\r]+")
-          (file-type (denote-filetype-heuristics file)))
+    (let ((file-type (denote-filetype-heuristics file)))
       (when (re-search-forward
              (citar-denote--reference-regex file-type) nil t 1)
         (split-string
-         (string-trim
-          (buffer-substring-no-properties (point) (line-end-position))
-          trims trims) ";")))))
+         (buffer-substring-no-properties (point) (line-end-position))
+         "[ \\t]*;[ \\t]*" t "[ \\t\\n\\r]+")))))
 
 (defun citar-denote--get-notes (&optional citekeys)
   "Generate hash table of Denote files associated with CITEKEYS.
