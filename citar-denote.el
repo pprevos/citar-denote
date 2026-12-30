@@ -47,6 +47,11 @@
 (eval-when-compile
   (require 'subr-x))
 
+;; Soft dependencies
+(declare-function denote-sequence-file-prompt "denote-sequence")
+(declare-function denote-sequence-get-new "denote-sequence")
+(declare-function denote-silo-directory-prompt "denote-silo")
+
 ;; Customisable variables
 
 (defgroup citar-denote ()
