@@ -218,9 +218,11 @@ When `citar-denote-use-bib-keywords' is not nil, use keywords from entry with
 citation key CITEKEY."
   (let ((keywords (if citar-denote-use-bib-keywords
 		      (citar-denote--extract-keywords citekey)
-		    (denote-keywords-sort (denote--keywords-crm
-		                           (delete citar-denote-keyword
-			                           (denote-keywords)))))))
+		    (denote-keywords-sort
+                     (completing-read-multiple
+                      "New file KEYWORDS: "
+                      (delete citar-denote-keyword (denote-keywords))
+                      nil nil nil 'denote-keyword-history)))))
     (append keywords (list citar-denote-keyword))))
 
 (defun citar-denote--add-reference (citekeys)
