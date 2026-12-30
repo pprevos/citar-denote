@@ -68,12 +68,13 @@ Extracts keywords from comma-separated list in the `keywords' BibTeX field."
 (defcustom citar-denote-file-type (or denote-file-type 'org)
   "File Type used by Citar-Denote.
 
-Default is `denote-file-type', or org if the former is nil.
+The default option is the content of the variable `denote-file-type', or org
+if the former is nil.
 
 When the value is `markdown-yaml', the file type is Markdown mode with front
-matter in YAML notation.  Similarly, `markdown-toml' is Markdown with TOML
-syntax as front matter.  When the value is `text', the file will be in
-text mode."
+matter in YAML notation.  Similarly, `markdown-toml' results in Markdown with
+TOML syntax as front matter.  When the value is `text', the file will be in
+plain text mode."
   :group 'citar-denote
   :type '(choice
           (const :tag "Org mode (default)" org)
@@ -84,10 +85,10 @@ text mode."
 (defcustom citar-denote-subdir nil
   "Save new bibliographic notes in a chosen or defined subdirectory.
 Options:
-- nil, note is stored in the default `denote-directory'.
+- nil, note is stored in the default option `denote-directory'.
 - t, Denote asks for subdirectory to store the note.
-- `string': When entering a string, the note is save in a subdirectory
-  under `denote-directory'."
+- `string': When entering a string, the note is save in a subdirectory in
+  the directory stored in variable `denote-directory'."
   ;; https://github.com/pprevos/citar-denote/issues/11
   :group 'citar-denote
   :type  '(choice (const  :tag "Store in `denote-directory'" nil)
@@ -260,7 +261,8 @@ citation key CITEKEY."
 
 (defun citar-denote--get-notes (&optional citekeys)
   "Generate hash table of Denote files associated with CITEKEYS.
-If CITEKEYS is omitted, return all Denote files tagged with `citar-denote-keyword'."
+If CITEKEYS is omitted, return all Denote files tagged with
+`citar-denote-keyword'."
   (let ((files (denote-directory-files (concat "_" citar-denote-keyword)))
         (notes (make-hash-table :test 'equal)))
     (dolist (file files)
@@ -371,7 +373,8 @@ See documentation for `citar-has-notes'."
   "Extract author or editor from CITEKEY.
 Format author(s) or editor(s) in accordance with:
 - `citar-denote-title-format-authors': Number of authors before et al.
-- `citar-denote-title-format-andstr': Connecting string between last two authors."
+- `citar-denote-title-format-andstr': Connecting string between the
+  last two authors."
   (let ((author-names (or (citar-get-value "author" citekey)
                           (citar-get-value "editor" citekey))))
     (citar--shorten-names
@@ -740,8 +743,9 @@ bibliographies for Org files with the `citar-denote-keyword'."
 ;;;###autoload
 (defun citar-denote-check-keywords ()
   "Check that each note with references has a bib keyword.
-Remove bib keyword when no reference, but `citar-denote-keyword' is present.
-Add bib keyword when reference is present, but `citar-denote-keyword' is missing."
+Removes the keyword when no reference, but `citar-denote-keyword' is present.
+Add the bib keyword when a reference is present, but `citar-denote-keyword' is
+missing."
   (interactive)
   (let ((files (denote-directory-files nil nil t)))
     (dolist (file files)
