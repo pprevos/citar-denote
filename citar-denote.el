@@ -6,7 +6,7 @@
 ;; Maintainer: Peter Prevos <peter@prevos.net>
 ;; Homepage: https://github.com/pprevos/citar-denote
 ;; Version: 2.5.3
-;; Package-Requires: ((emacs "29.1") (citar "1.4") (denote "4.1") (dash "2.19.1"))
+;; Package-Requires: ((emacs "29.1") (citar "1.4") (denote "4.1"))
 
 ;; This file is NOT part of GNU Emacs.
 
@@ -40,7 +40,6 @@
 ;;; Code:
 
 (require 'denote)
-(require 'dash)
 (require 'citar)
 (require 'org-element)
 (require 'cl-lib)
@@ -470,7 +469,7 @@ There are four special citation macros:
   "Select Citar entry not already referenced in FILE."
   (let* ((bibliography (hash-table-keys (citar-get-entries)))
          (references (citar-denote--retrieve-references file))
-         (unused (-difference bibliography references)))
+         (unused (cl-set-difference bibliography references :test #'string=)))
     (when unused (citar-select-refs
                   :multiple t
                   :filter (citar-denote--has-citekeys unused)))))
